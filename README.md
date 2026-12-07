@@ -18,6 +18,11 @@ A single-file (`main.py`, ≤ 4,096 bytes) Python 3.13 engine for 8×8 English d
 - **Evaluation**: material (man 100, king 300) + piece-square tables (man advance / central / back-rank terms, centre-seeking kings) + a trade term that grows as pieces leave the board.
 - **Rules**: forced captures, compulsory multi-jumps, crowning ends the move, no-move loses, 40-ply no-capture draw and 400-ply cap handled inside the search.
 
+## Tuning
+
+- **Depth cap 14.** Iterative deepening runs to `MAXD = 14` (raised from 12 after the first build); the fixed per-move node budget still caps the search, so the deeper cap only bites in quiet positions.
+- **Practice trials (local env + official scorer).** Final settings: trial-0 Elo 1165 (9 won, 9 drawn, 6 lost), no timeouts, no illegal moves. An earlier try with a 30,000-node opening budget scored lower on both practice trials (1125 / 1123) and was reverted to 22,000.
+
 ## Files
 
 - `main.py` — the engine (single file, ≤ 4,096 bytes)
